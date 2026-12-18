@@ -1,0 +1,41 @@
+name: Release Anticheat
+
+on:
+  push:
+    tags:
+      - 'ac-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish self-contained single-file exe
+        run: dotnet publish src/VSG-Anticheat.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=none -o out
+
+      - name: Sign exe and blocklist
+        shell: pwsh
+        env:
+          ED25519_PRIVATE_KEY: ${{ secrets.ED25519_PRIVATE_KEY }}
+        run: node scripts/sign.mjs out/VSG-Anticheat.exe blocklist.json release
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/VSG-Anticheat.exe
+            release/VSG-Anticheat.exe.sig
+            release/anticheat.json
+            release/blocklist.json
+            release/blocklist.json.sig
+            release/anticheat-latest.json
