@@ -39,3 +39,8 @@ jobs:
             release/blocklist.json
             release/blocklist.json.sig
             release/anticheat-latest.json
+
+      - name: Verify published release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/verify-release.mjs
