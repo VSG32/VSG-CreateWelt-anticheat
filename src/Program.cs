@@ -79,7 +79,7 @@ internal static class Program
     private sealed class Report
     {
         [JsonPropertyName("tool")] public string Tool { get; set; } = "VSG-Anticheat";
-        [JsonPropertyName("version")] public string Version { get; set; } = "1.1.0";
+        [JsonPropertyName("version")] public string Version { get; set; } = "1.1.1";
         [JsonPropertyName("nonce")] public string Nonce { get; set; } = "";
         [JsonPropertyName("timestamp")] public string Timestamp { get; set; } = "";
         [JsonPropertyName("selfSha256")] public string SelfSha256 { get; set; } = "";
